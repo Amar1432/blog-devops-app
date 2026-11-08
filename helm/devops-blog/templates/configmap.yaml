@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  NODE_ENV: "production"
+  PORT: {{ .Values.api.port | quote }}
+  CORS_ORIGIN: {{ .Values.api.corsOrigin | quote }}
+  POSTGRES_DB: {{ .Values.postgres.db | quote }}
+  POSTGRES_USER: {{ .Values.postgres.user | quote }}
+  JWT_EXPIRES_IN: {{ .Values.api.jwtExpiresIn | quote }}
